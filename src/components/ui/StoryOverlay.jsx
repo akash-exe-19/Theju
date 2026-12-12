@@ -137,9 +137,11 @@ export default function StoryOverlay({
           <h1 className="font-serif-editorial mt-2 text-3xl font-light tracking-wide text-amber-50 sm:mt-3 sm:text-6xl md:text-7xl">
             {storyData.title}
           </h1>
-          <p className="font-handwritten mt-1.5 text-xl text-amber-200/80 sm:mt-2 sm:text-2xl">
-            {storyData.subtitle}
-          </p>
+          {storyData.subtitle && (
+            <p className="font-handwritten mt-1.5 text-xl text-amber-200/80 sm:mt-2 sm:text-2xl">
+              {storyData.subtitle}
+            </p>
+          )}
         </div>
 
         <div className="mb-14 flex flex-col items-center gap-3.5 sm:mb-8 sm:gap-5">

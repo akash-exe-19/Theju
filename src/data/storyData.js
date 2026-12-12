@@ -1,6 +1,6 @@
 export const storyData = {
   title: "Miles Apart, Same Orbit",
-  subtitle: "A quiet universe built for two",
+  subtitle: "",
   couple: {
     partnerA: "Akash",
     partnerB: "Theju",
@@ -79,7 +79,7 @@ export const storyData = {
       {
         id: "stat-calls",
         value: "16,000",
-        unit: "Late-Night Call Minutes",
+        unit: "Call Minutes",
         detail: "Night voice calls",
       },
     ],
