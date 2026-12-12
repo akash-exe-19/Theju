@@ -52,10 +52,12 @@ function VinylRing({ track, index, total, scrollRef, activeTrackId, onToggleTrac
     <group
       ref={groupRef}
       onClick={(e) => {
+        if (!groupRef.current?.visible) return;
         e.stopPropagation();
         onToggleTrack(track);
       }}
       onPointerOver={(e) => {
+        if (!groupRef.current?.visible) return;
         e.stopPropagation();
         setHovered(true);
       }}

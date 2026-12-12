@@ -132,10 +132,12 @@ function PolaroidFrame({ memory, index, total, scrollRef, onSelect }) {
     <group
       ref={groupRef}
       onClick={(e) => {
+        if (!groupRef.current?.visible) return;
         e.stopPropagation();
         onSelect(memory);
       }}
       onPointerOver={(e) => {
+        if (!groupRef.current?.visible) return;
         e.stopPropagation();
         setHovered(true);
       }}

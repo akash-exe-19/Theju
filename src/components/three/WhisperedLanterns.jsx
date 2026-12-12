@@ -45,12 +45,12 @@ function PaperLantern({ note, index, total, scrollRef, onSelect }) {
     <group
       ref={groupRef}
       onClick={(e) => {
-        if (!isInteractive) return;
+        if (!isInteractive || !groupRef.current?.visible) return;
         e.stopPropagation();
         onSelect(note);
       }}
       onPointerOver={(e) => {
-        if (!isInteractive) return;
+        if (!isInteractive || !groupRef.current?.visible) return;
         e.stopPropagation();
         setHovered(true);
       }}
