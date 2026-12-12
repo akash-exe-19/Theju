@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-hand: "Caveat", cursive;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: #090812;
+    color: #f9f3e8;
+    font-family: var(--font-sans);
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-handwritten {
+  font-family: var(--font-hand);
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.45; transform: translateY(0px); }
+  50% { opacity: 1; transform: translateY(4px); }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 2.6s ease-in-out infinite;
+}
+
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  animation: eqBar 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+@keyframes floatDrift {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(var(--dx1, 18px), var(--dy1, -24px)) rotate(var(--rot1, 8deg)) scale(1.06);
+  }
+  50% {
+    transform: translate(var(--dx2, -14px), var(--dy2, -40px)) rotate(var(--rot2, -6deg)) scale(0.96);
+  }
+  75% {
+    transform: translate(var(--dx3, 22px), var(--dy3, -14px)) rotate(var(--rot3, 5deg)) scale(1.04);
+  }
+}
+
+.animate-float-drift {
+  animation: floatDrift var(--dur, 7s) ease-in-out infinite;
+}
