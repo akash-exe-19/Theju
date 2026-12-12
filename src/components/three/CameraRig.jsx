@@ -1,12 +1,22 @@
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 export default function CameraRig({ scrollRef }) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const targetPos = useRef(new THREE.Vector3(0, 0.85, 1.35));
   const targetLook = useRef(new THREE.Vector3(0, 0.78, 0.14));
   const currentLook = useRef(new THREE.Vector3(0, 0.78, 0.14));
+
+  // Adapt FOV for portrait mobile & tablet screens so wide 3D orbits stay in frame
+  useEffect(() => {
+    const aspect = size.width / Math.max(1, size.height);
+    const nextFov = aspect < 0.75 ? 64 : aspect < 1.15 ? 54 : 45;
+    if (camera.fov !== nextFov) {
+      camera.fov = nextFov;
+      camera.updateProjectionMatrix();
+    }
+  }, [camera, size.width, size.height]);
 
   useFrame((_, delta) => {
     const p = scrollRef?.current ?? 0;

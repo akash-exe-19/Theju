@@ -10,7 +10,7 @@ export function MemoryModal({ memory, onClose }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/20 bg-[#120f24]/85 p-6 text-amber-50 shadow-2xl backdrop-blur-xl"
+        className="relative max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-3xl border border-white/20 bg-[#120f24]/85 p-5 text-amber-50 shadow-2xl backdrop-blur-xl sm:p-6"
       >
         <button
           type="button"
@@ -56,7 +56,7 @@ export function LanternModal({ note, onClose }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg rounded-3xl border border-amber-200/25 bg-[#161129]/85 p-8 text-amber-50 shadow-2xl backdrop-blur-xl"
+        className="relative max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-3xl border border-amber-200/25 bg-[#161129]/85 p-6 text-amber-50 shadow-2xl backdrop-blur-xl sm:p-8"
       >
         <button
           type="button"

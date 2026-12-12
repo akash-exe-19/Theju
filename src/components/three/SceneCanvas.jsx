@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import CoupleModel from "./CoupleModel";
 import FloatingIsland from "./FloatingIsland";
@@ -16,11 +17,21 @@ export default function SceneCanvas({
   onToggleTrack,
   celebrateBurstId,
 }) {
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.innerWidth < 768
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
   return (
-    <div className="fixed inset-0 w-screen h-screen z-0">
+    <div className="fixed inset-0 w-screen h-dvh z-0">
       <Canvas
-        shadows
-        dpr={[1, 2]}
+        shadows={!isMobile}
+        dpr={isMobile ? [1, 1.5] : [1, 2]}
         camera={{ position: [0, 0.85, 1.35], fov: 45, near: 0.1, far: 80 }}
         gl={{
           antialias: true,
@@ -43,7 +54,7 @@ export default function SceneCanvas({
           onSelectNote={onSelectNote}
           celebrateBurstId={celebrateBurstId}
         />
-        <Effects />
+        <Effects isMobile={isMobile} />
       </Canvas>
     </div>
   );

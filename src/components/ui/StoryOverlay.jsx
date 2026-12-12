@@ -108,7 +108,7 @@ export default function StoryOverlay({
   const ch5 = bandOpacity(p, 0.89, 0.93, 1.01, 1.05);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-20 overflow-hidden select-none">
+    <div className="pointer-events-none fixed inset-0 z-20 h-dvh w-screen overflow-hidden select-none">
       {/* Subtle scroll progress thread on left edge */}
       <div className="fixed left-5 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-2 sm:flex">
         <div className="h-32 w-px bg-white/15 relative overflow-hidden">
@@ -128,21 +128,21 @@ export default function StoryOverlay({
           opacity: ch1,
           transform: `translateY(${(1 - ch1) * 18}px)`,
         }}
-        className="absolute inset-0 flex flex-col items-center justify-between px-6 py-12 text-center transition-transform duration-300"
+        className="absolute inset-0 flex flex-col items-center justify-between px-5 py-8 text-center transition-transform duration-300 sm:px-6 sm:py-12"
       >
-        <div className="mt-4">
-          <p className="text-xs tracking-[0.35em] uppercase text-amber-200/75">
+        <div className="mt-2 sm:mt-4">
+          <p className="text-[10px] tracking-[0.35em] uppercase text-amber-200/75 sm:text-xs">
             {storyData.couple.partnerA} &amp; {storyData.couple.partnerB}
           </p>
-          <h1 className="font-serif-editorial mt-3 text-4xl font-light tracking-wide text-amber-50 sm:text-6xl md:text-7xl">
+          <h1 className="font-serif-editorial mt-2 text-3xl font-light tracking-wide text-amber-50 sm:mt-3 sm:text-6xl md:text-7xl">
             {storyData.title}
           </h1>
-          <p className="font-handwritten mt-2 text-2xl text-amber-200/80">
+          <p className="font-handwritten mt-1.5 text-xl text-amber-200/80 sm:mt-2 sm:text-2xl">
             {storyData.subtitle}
           </p>
         </div>
 
-        <div className="mb-8 flex flex-col items-center gap-5">
+        <div className="mb-14 flex flex-col items-center gap-3.5 sm:mb-8 sm:gap-5">
           {/* Live ticking counter */}
           <div className="flex items-baseline gap-4 text-amber-50/95 sm:gap-6">
             <div>
@@ -239,7 +239,7 @@ export default function StoryOverlay({
           pointerEvents: ch3Beat2 > 0.3 ? "auto" : "none",
           transform: `translateY(${(1 - ch3Beat2) * 20}px)`,
         }}
-        className="absolute inset-x-0 bottom-14 flex flex-col items-center px-6 text-center"
+        className="absolute inset-x-0 bottom-16 flex flex-col items-center px-6 text-center sm:bottom-14"
       >
         <p className="text-[11px] tracking-[0.3em] uppercase text-pink-200/80">
           Our Soundtrack
@@ -370,7 +370,7 @@ export default function StoryOverlay({
           </p>
         </div>
 
-        <div className="mb-10 flex items-center justify-center">
+        <div className="mb-16 flex items-center justify-center sm:mb-10">
           <button
             type="button"
             onClick={onCelebrate}

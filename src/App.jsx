@@ -9,6 +9,7 @@ import { audioEngine } from "./utils/ambientAudio";
 import { storyData } from "./data/storyData";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function App() {
   const scrollTrackRef = useRef(null);

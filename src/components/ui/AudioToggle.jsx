@@ -25,7 +25,7 @@ export default function AudioToggle({
             ? "Unmute ambient music"
             : "Mute ambient music"
       }
-      className="fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-3.5 py-2 text-xs tracking-widest uppercase text-amber-100/80 backdrop-blur-md transition-all hover:border-amber-300/40 hover:bg-black/50 hover:text-amber-100 cursor-pointer"
+      className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3.5 py-2 text-[11px] tracking-widest uppercase text-amber-100/85 backdrop-blur-md transition-all hover:border-amber-300/40 hover:bg-black/50 hover:text-amber-100 cursor-pointer sm:bottom-6 sm:right-6 sm:text-xs"
     >
       {muted ? (
         <>
